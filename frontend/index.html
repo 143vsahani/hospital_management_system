@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Management Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🏥 Hospital Management System</h1>
+    <p>Manage Patients, Doctors, Appointments & Prescriptions</p>
+    <p style="color: red; font-weight: bold;">⚠️ Important: Open this page at http://localhost:5500 (not as a file) for the app to work properly!</p>
+    <button onclick="testConnection()">🔗 Test Backend Connection</button>
+    <div id="connectionStatus"></div>
+  </header>
+
+  <main>
+    <!-- Patients Section -->
+    <section class="card">
+      <h2>Patients</h2>
+      <form id="patientForm" class="form-grid">
+        <input type="text" id="pname" placeholder="Name" required>
+        <input type="number" id="page" placeholder="Age" required>
+        <input type="text" id="pgender" placeholder="Gender" required>
+        <input type="text" id="pcontact" placeholder="Contact" required>
+        <button type="submit">➕ Add Patient</button>
+      </form>
+      <button onclick="getPatients()">📋 View Patients</button>
+      <pre id="patientsList"></pre>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="card">
+      <h2>Doctors</h2>
+      <form id="doctorForm" class="form-grid">
+        <input type="text" id="dname" placeholder="Name" required>
+        <input type="text" id="dspec" placeholder="Specialization" required>
+        <button type="submit">➕ Add Doctor</button>
+      </form>
+      <button onclick="getDoctors()">📋 View Doctors</button>
+      <pre id="doctorsList"></pre>
+    </section>
+
+    <!-- Appointments Section -->
+    <section class="card">
+      <h2>Appointments</h2>
+      <form id="appointmentForm" class="form-grid">
+        <input type="number" id="apatient" placeholder="Patient ID" required>
+        <input type="number" id="adoctor" placeholder="Doctor ID" required>
+        <input type="date" id="adate" required>
+        <input type="time" id="atime" required>
+        <input type="text" id="astatus" placeholder="Status" required>
+        <button type="submit">📅 Book Appointment</button>
+      </form>
+      <button onclick="getAppointments()">📋 View Appointments</button>
+      <pre id="appointmentsList"></pre>
+    </section>
+
+    <!-- Prescriptions Section -->
+    <section class="card">
+      <h2>Prescriptions</h2>
+      <form id="prescriptionForm" class="form-grid">
+        <input type="number" id="prapp" placeholder="Appointment ID" required>
+        <input type="text" id="prnotes" placeholder="Notes" required>
+        <input type="text" id="prmeds" placeholder="Medicines" required>
+        <button type="submit">💊 Add Prescription</button>
+      </form>
+      <button onclick="getPrescriptions()">📋 View Prescriptions</button>
+      <pre id="prescriptionsList"></pre>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
